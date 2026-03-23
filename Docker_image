@@ -1,0 +1,14 @@
+# Use a base image suitable for your application (e.g., Python, Node.js, Alpine)
+FROM python:3.9-slim
+
+# Set the working directory inside the container
+WORKDIR /app
+
+# Copy the application code from your host machine into the container
+COPY . /app
+
+# Install any dependencies (example for Python, change for your language)
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Define the command to run your application when the container starts
+CMD ["python", "./your_app_script.py"]
